@@ -1,5 +1,8 @@
+# Docdash Extended
+Clement Moron excellent Docdash template extended with support for @category plugin and some navigation improvements.
+
 # Docdash
-[![Build Status](https://api.travis-ci.org/clenemt/docdash.png?branch=master)](https://travis-ci.org/clenemt/docdash) [![npm version](https://badge.fury.io/js/docdash.svg)](https://badge.fury.io/js/docdash) [![license](https://img.shields.io/npm/l/docdash.svg)](LICENSE.md)
+[![license](https://img.shields.io/npm/l/docdash.svg)](LICENSE.md)
 
 A clean, responsive documentation template theme for JSDoc 4.
 
@@ -13,14 +16,14 @@ See http://clenemt.github.io/docdash/ for a sample demo. :rocket:
 ## Install
 
 ```bash
-$ npm install docdash
+$ npm install docdash-extended
 ```
 
 ## Usage
 Clone repository to your designated `jsdoc` template directory, then:
 
 ```bash
-$ jsdoc entry-file.js -t path/to/docdash
+$ jsdoc entry-file.js -t path/to/docdash-extended
 ```
 
 ## Usage (npm)
@@ -36,7 +39,7 @@ In your `jsdoc.json` file, add a template option.
 
 ```json
 "opts": {
-  "template": "node_modules/docdash"
+  "template": "node_modules/docdash-extended"
 }
 ```
 
@@ -54,10 +57,11 @@ See the config file for the [fixtures](fixtures/fixtures.conf.json) or the sampl
         "excludePattern": "(node_modules/|docs)"
     },
     "plugins": [
-        "plugins/markdown"
+        "plugins/markdown",
+        "node_modules/docdash/categories",
     ],
     "opts": {
-        "template": "assets/template/docdash/",
+        "template": "assets/template/docdash-extended/",
         "encoding": "utf8",
         "destination": "docs/",
         "recurse": true,
@@ -66,7 +70,8 @@ See the config file for the [fixtures](fixtures/fixtures.conf.json) or the sampl
     "templates": {
         "cleverLinks": false,
         "monospaceLinks": false
-    }
+    },
+    "categoriesFile": "./categories.json"
 }
 ```
 
@@ -79,6 +84,7 @@ Docdash supports the following options:
         "static": [false|true],         // Display the static members inside the navbar
         "sort": [false|true],           // Sort the methods in the navbar
         "sectionOrder": [               // Order the main section in the navbar (default order shown here)
+             "Categories",
              "Classes",
              "Modules",
              "Externals",
@@ -134,9 +140,41 @@ Docdash supports the following options:
 
 Place them anywhere inside your `jsdoc.json` file.
 
+## Categories
+Docdash supports custom categories through jsdoc plugin - plugin is available from docdash package. To use categories you need to load the plugin in your jsdoc.json and point location of your categories file:
+
+```json
+"plugins": [
+    "node_modules/docdash-extended/categories",
+],
+"categoriesFile": "./categories.json"
+```
+
+Next you need to create your json with your category definitions where key is your category keyword - example categories.json
+```json
+{
+    "model" : {
+        "displayName" : "Models and Collections"
+    },
+    "component" : {
+        "displayName" : "Components"
+    }
+}
+```
+
+Now you can use @category tag in your docs.
+```js
+/**
+ * @category model
+ */
+```
+
+**If you have custom sectionOrder you need to add "Categories".** It is best to add Categories before all other sections because of how Docdash generates navigation elements.
+
+
 ## Contributors
 
-Thanks to [lodash](https://lodash.com) and [minami](https://github.com/nijikokun/minami).
+Thanks to [docdash](https://github.com/clenemt/docdash), [lodash](https://lodash.com) and [minami](https://github.com/nijikokun/minami).
 
 ## License
 Licensed under the Apache License, version 2.0. (see [Apache-2.0](LICENSE.md)).

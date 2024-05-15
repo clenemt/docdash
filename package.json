@@ -1,7 +1,7 @@
 {
-  "name": "docdash",
-  "version": "2.0.2",
-  "description": "A clean, responsive documentation template theme for JSDoc 3 inspired by lodash and minami",
+  "name": "docdash-extended",
+  "version": "1.0.2",
+  "description": "JSDoc 4 Docdash template extended with category plugin support",
   "main": "publish.js",
   "scripts": {
     "test": "jsdoc -c fixtures/fixtures.conf.json",
@@ -10,25 +10,32 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/clenemt/docdash.git"
+    "url": "git+https://github.com/ThomasK0lasa/docdash-extended.git"
   },
   "devDependencies": {
     "browser-sync": "latest",
     "jsdoc": "latest",
     "watch-run": "latest"
   },
-  "author": "Clement Moron <clement.moron@gmail.com>",
+  "author": "Tomasz Kolasa",
   "license": "Apache-2.0",
   "keywords": [
     "jsdoc",
-    "template"
+    "template",
+    "category",
+    "categories"
   ],
   "files": [
     "publish.js",
+    "categories.js",
     "static",
     "tmpl"
   ],
   "dependencies": {
     "@jsdoc/salty": "^0.2.1"
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/ThomasK0lasa/docdash-extended/issues"
+  },
+  "homepage": "https://github.com/ThomasK0lasa/docdash-extended#readme"
 }
